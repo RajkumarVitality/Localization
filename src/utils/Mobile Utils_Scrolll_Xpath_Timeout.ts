@@ -67,8 +67,12 @@ export class MobileSession {
     this.waitTimeout = executionTimeouts().element;
   }
 
-  getPlatformLocator(androidXpath: string, iosXpath: string): string {
-    return this.isIOS ? iosXpath : androidXpath;
+  getPlatformLocator(androidXpath: string | undefined, iosXpath: string | undefined): string {
+    const selector = this.isIOS ? iosXpath : androidXpath;
+    if (selector === undefined) {
+      throw new TypeError(`Missing ${this.platform} mobile selector`);
+    }
+    return selector;
   }
 
   async retryOnce<T>(description: string, operation: (retry: boolean) => Promise<T>): Promise<T> {
@@ -145,10 +149,10 @@ export class MobileSession {
   }
 
   async enterText(
-    androidTriggerXpath: string,
-    iosTriggerXpath: string,
-    androidEditableXpath: string,
-    iosEditableXpath: string,
+    androidTriggerXpath: string | undefined,
+    iosTriggerXpath: string | undefined,
+    androidEditableXpath: string | undefined,
+    iosEditableXpath: string | undefined,
     value: string
   ): Promise<void> {
     await this.clickElement(this.getPlatformLocator(androidTriggerXpath, iosTriggerXpath));

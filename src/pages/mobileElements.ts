@@ -2,11 +2,9 @@ import { readFileSync } from 'node:fs';
 import { load } from 'js-yaml';
 import { configuredTenantNumber } from '../config/userCreation.js';
 
-export interface MobileLocator {
-  android: string;
-  ios: string;
+export type MobileLocator = ({ android: string; ios?: string } | { android?: string; ios: string }) & {
   expected?: string | Record<string, string>;
-}
+};
 
 type MobileElementCatalog = Record<string, Record<string, MobileLocator>>;
 
@@ -23,8 +21,9 @@ function isMobileElementCatalog(value: unknown): value is MobileElementCatalog {
     isRecord(page)
     && Object.values(page).every(locator =>
       isRecord(locator)
-      && typeof locator.android === 'string'
-      && typeof locator.ios === 'string'
+      && (typeof locator.android === 'string' || typeof locator.ios === 'string')
+      && (locator.android === undefined || typeof locator.android === 'string')
+      && (locator.ios === undefined || typeof locator.ios === 'string')
       && (locator.expected === undefined
         || typeof locator.expected === 'string'
         || (isRecord(locator.expected)
@@ -41,7 +40,7 @@ export function loadMobileElementCatalog(tenantNumber: string): MobileElementCat
 
   const catalog = load(readFileSync(new URL(`../../elements/T${tenantNumber}.yml`, import.meta.url), 'utf8'));
   if (!isMobileElementCatalog(catalog)) {
-    throw new TypeError('Invalid mobile element catalog: locators require Android and iOS selectors, with optional expected text or named text variants');
+    throw new TypeError('Invalid mobile element catalog: locators require an Android or iOS selector, with optional expected text or named text variants');
   }
   return catalog;
 }
@@ -57,7 +56,7 @@ export function expectedText(locator: MobileLocator, variant?: string): string {
     && variant !== undefined && Object.hasOwn(expected, variant)) {
     return expected[variant];
   }
-  throw new TypeError(`Missing expected text${variant === undefined ? '' : ` variant "${variant}"`} for mobile element: ${locator.android}`);
+  throw new TypeError(`Missing expected text${variant === undefined ? '' : ` variant "${variant}"`} for mobile element: ${locator.android ?? locator.ios}`);
 }
 
 export function expectedTextOptions(locator: MobileLocator): string[] {
@@ -76,5 +75,14 @@ export function formatMobileLocator(locator: MobileLocator, values: Record<strin
     return String(values[key]);
   });
 
+  if (locator.android === undefined && locator.ios !== undefined) {
+    return { ios: format(locator.ios) };
+  }
+  if (locator.android === undefined) {
+    throw new TypeError('Mobile locator requires an Android or iOS selector');
+  }
+  if (locator.ios === undefined) {
+    return { android: format(locator.android) };
+  }
   return { android: format(locator.android), ios: format(locator.ios) };
 }

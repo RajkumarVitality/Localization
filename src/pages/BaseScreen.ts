@@ -7,23 +7,23 @@ import { executionReporter } from '../utils/ExecutionReporter.js';
 export abstract class BaseScreen {
   protected constructor(protected readonly session: MobileSession) {}
 
-  protected selector(androidXpath: string, iosXpath: string): string {
+  protected selector(androidXpath: string | undefined, iosXpath: string | undefined): string {
     return this.session.getPlatformLocator(androidXpath, iosXpath);
   }
 
-  protected element(androidXpath: string, iosXpath: string): Promise<ChainablePromiseElement> {
+  protected element(androidXpath: string | undefined, iosXpath: string | undefined): Promise<ChainablePromiseElement> {
     return this.session.waitForVisibleElement(this.selector(androidXpath, iosXpath));
   }
 
-  protected isVisible(androidXpath: string, iosXpath: string): Promise<boolean> {
+  protected isVisible(androidXpath: string | undefined, iosXpath: string | undefined): Promise<boolean> {
     return this.session.isElementVisible(this.selector(androidXpath, iosXpath));
   }
 
-  protected click(androidXpath: string, iosXpath: string): Promise<void> {
+  protected click(androidXpath: string | undefined, iosXpath: string | undefined): Promise<void> {
     return this.session.clickElement(this.selector(androidXpath, iosXpath));
   }
 
-  protected async scrollAndClick(androidXpath: string, iosXpath: string, maxSwipes: number): Promise<void> {
+  protected async scrollAndClick(androidXpath: string | undefined, iosXpath: string | undefined, maxSwipes: number): Promise<void> {
     if (!Number.isInteger(maxSwipes) || maxSwipes < 0) {
       throw new RangeError('maxSwipes must be a non-negative integer');
     }
@@ -66,15 +66,15 @@ export abstract class BaseScreen {
     return elements.getElements();
   }
 
-  protected type(androidXpath: string, iosXpath: string, value: string): Promise<void> {
+  protected type(androidXpath: string | undefined, iosXpath: string | undefined, value: string): Promise<void> {
     return this.session.typeIntoElement(this.selector(androidXpath, iosXpath), value);
   }
 
   protected enterText(
-    androidTriggerXpath: string,
-    iosTriggerXpath: string,
-    androidEditableXpath: string,
-    iosEditableXpath: string,
+    androidTriggerXpath: string | undefined,
+    iosTriggerXpath: string | undefined,
+    androidEditableXpath: string | undefined,
+    iosEditableXpath: string | undefined,
     value: string
   ): Promise<void> {
     return this.session.enterText(

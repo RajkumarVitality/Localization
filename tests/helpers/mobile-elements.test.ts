@@ -30,6 +30,18 @@ test('formats question locators from the central catalog', () => {
   );
 });
 
+test('loads and formats platform-specific locators without inventing selectors', () => {
+  const locator = loadMobileElementCatalog('9998').SnVFormScreen.AndroidDoneButton;
+  assert.equal(locator.android, "//*[@text='Done']");
+  assert.equal(locator.ios, undefined);
+  assert.deepEqual(formatMobileLocator({ android: '//*[@text="{value}"]' }, { value: 'Done' }),
+    { android: '//*[@text="Done"]' });
+  assert.deepEqual(formatMobileLocator({ ios: '~{value}' }, { value: 'Done' }), { ios: '~Done' });
+  assert.equal(new MobileSession('Android').getPlatformLocator(locator.android, locator.ios), locator.android);
+  assert.throws(() => new MobileSession('iOS').getPlatformLocator(locator.android, locator.ios),
+    /Missing iOS mobile selector/);
+});
+
 test('reads expected text and state variants beside their element locators', () => {
   const tenant9998 = loadMobileElementCatalog('9998');
   const tenant34 = loadMobileElementCatalog('34');

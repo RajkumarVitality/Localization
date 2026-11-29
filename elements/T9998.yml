@@ -106,7 +106,6 @@ HomeScreen:
     android: "//*[@resource-id='txthealthcheck_002']"
     ios: "//*[@name='txthealthcheck_002']"
 
-
 ProfileScreen:
   settings:
     android: "//*[@resource-id='settings_gear_icon_button']"
@@ -154,6 +153,13 @@ ActivityScreen:
     android: "//*[@resource-id='activity_card_sub_text_Screenings Vaccinations Tracking_2']"
     ios: "//*[@name='activity_card_sub_text_Screenings Vaccinations Tracking_2']"
     expected: "Submit completed form from healthcare provider"
+  vhcFeedcard:
+    android: "//*[@resource-id='Health Check Tracking_1']"
+    ios: "//*[@name='Health Check Tracking_1']"
+  vhcPoints:
+    android: "//*[@resource-id='points_tracker_text_Health Check Tracking_1']"
+    ios: "//*[@name='points_tracker_text_Health Check Tracking_1']"
+    expected: "0/10,000 POINTS"
 
 HealthScreen:
   heading:
@@ -269,71 +275,113 @@ MHASuccessfulCompleteScreen:
   viewResultsButton:
     android: "//*[@resource-id='btn_ctrl_btncontinuetofeedback_001']"
     ios: "//*[@name='btn_ctrl_btncontinuetofeedback_001']"
+SnVLandingScreen:
+  backButton:
+    android: "//*[@resource-id='vg_back_button_icon_arrow_left']"
+    ios: "//*[@name='vg_back_button_icon_arrow_left']"
+  heading:
+    android: "//*[@resource-id='txtscreeningsandvaccinations_001']"
+    ios: "//*[@name='txtscreeningsandvaccinations_001']"
+    expected: "Screenings and vaccinations"
+  SnVInitialPoints:
+    android: "//*[@resource-id='txt_earned_points_001']"
+    ios: "//*[@name='txt_earned_points_001']"
+    expected: "0/4,000 POINTS"
+  SnVTimeforCompletion:
+    android: "//*[@resource-id='txttime005']"
+    ios: "//*[@name='txttime005']"
+    expected: "Submit completed form from healthcare provider"
+  SubmitFormButton:
+    android: "//*[@resource-id='btn_ctrl_btnsubmitproof_001']"
+    ios: "//*[@name='btn_ctrl_btnsubmitproof_001']"
+  DownloadFormButton:
+    android: "//*[@resource-id='btn_ctrl_btnsubmitproof_002']"
+    ios: "//*[@name='btn_ctrl_btnsubmitproof_002']"
+  TotalPoints:
+    android: "//*[@resource-id='snv_total_points']"
+    ios: "//*[@name='snv_total_points']"
+    expected: "2,000/4,000 POINTS"
 
-ScreeningVaccinationScreen:
-  formType:
-    android: "//*[@text='Select type' or @content-desc='Select type']"
-    ios: "//*[@name='Select type' or @label='Select type']"
-  formDate:
-    android: "//*[contains(@text, 'Date') or contains(@content-desc, 'Date')]"
-    ios: "//*[contains(@name, 'Date') or contains(@label, 'Date')]"
-  uploadControl:
-    android: "//*[@resource-id='VGUpload' or @resource-id='snv_upload_proof_image']"
-    ios: "//*[@name='VGUpload' or @name='snv_upload_proof_image']"
-  proofUploadControl:
-    android: "//*[@resource-id='VGUpload' or @resource-id='snv_upload_proof_image']"
-    ios: "//*[@name='VGUpload' or @label='VGUpload' or @name='snv_upload_proof_image' or @label='snv_upload_proof_image']"
-  openSubmissionForm:
-    android: "//*[@text='Submit form' or @content-desc='Submit form']"
-    ios: "//*[@name='Submit form' or @label='Submit form']"
-  understandPrivacy:
-    android: "//*[@text='I understand' or @content-desc='I understand']"
-    ios: "//*[@name='I understand' or @label='I understand']"
-  fluOption:
-    android: "//*[@text='Flu' or @content-desc='Flu']"
-    ios: "//*[@name='Flu' or @label='Flu']"
-  datePickerOpen:
-    android: "//*[contains(@text, 'Date') or contains(@content-desc, 'Date')]"
-    ios: "//*[@name='onTapSuffixIcon']"
-  currentDay:
-    android: "//*[@text='{day}' or @content-desc='{day}' or (contains(@content-desc, '{day},') and contains(@content-desc, 'Today'))]"
-    ios: "//*[@name='{day}' or @label='{day}' or @value='{day}' or (contains(@name, '{day},') and contains(@name, 'Today')) or (contains(@label, '{day},') and contains(@label, 'Today'))]"
-  dateConfirm:
-    android: "//*[@text='OK' or @content-desc='OK' or @text='Done' or @content-desc='Done' or @text='Select' or @content-desc='Select']"
-    ios: "//*[@name='Done' or @label='Done' or @name='Select' or @label='Select']"
-  datePickerScrim:
-    android: "//*"
-    ios: "//*[@name='Scrim' or @label='Scrim']"
-  uploadButton:
-    android: "//*[@resource-id='ctrl_btnupload_001' or @content-desc='Upload']"
-    ios: "//*[@name='ctrl_btnupload_001' or @label='Upload']"
-  selectPdf:
-    android: "//*[@text='Select PDF' or @content-desc='Select PDF']"
-    ios: "//*[@name='Select PDF' or @label='Select PDF']"
-  pdfFile:
-    android: "//*[contains(translate(@text, 'PDF', 'pdf'), '.pdf') or contains(translate(@content-desc, 'PDF', 'pdf'), '.pdf')]"
-    ios: "//*[contains(translate(@name, 'PDF', 'pdf'), '.pdf') or contains(translate(@label, 'PDF', 'pdf'), '.pdf')]"
-  galleryOption:
-    android: "//*[contains(translate(@name, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'gallery') or contains(translate(@label, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'gallery') or contains(translate(@value, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'gallery')]"
-    ios: "//*[contains(translate(@name, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'gallery') or contains(translate(@label, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'gallery') or contains(translate(@value, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'gallery')]"
-  firstGalleryImage:
-    android: "(//XCUIElementTypeImage[contains(@name, 'Photo') or contains(@label, 'Photo')])[1]"
-    ios: "(//XCUIElementTypeImage[contains(@name, 'Photo') or contains(@label, 'Photo')])[1]"
-  showRoots:
-    android: "//*[@content-desc='Show roots' or @resource-id='com.google.android.documentsui:id/home']"
-    ios: "//*[@name='Browse' or @label='Browse']"
-  downloads:
-    android: "//*[@text='Downloads' or @content-desc='Downloads']"
-    ios: "//*[@name='Downloads' or @label='Downloads']"
-  proofPng:
-    android: "//*[@text='screening-proof.png' or @content-desc='screening-proof.png']"
-    ios: "//*[@name='screening-proof.png' or @label='screening-proof.png']"
-  submitButton:
-    android: "//*[@text='Submit' or @content-desc='Submit' or @text='Submit proof' or @content-desc='Submit proof']"
-    ios: "//*[@name='Submit' or @label='Submit' or @name='Submit proof' or @label='Submit proof']"
-  submissionSuccess:
-    android: "//*[contains(translate(@text, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'proof submitted successfully') or contains(translate(@content-desc, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'proof submitted successfully')]"
-    ios: "//*[contains(translate(@name, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'proof submitted successfully') or contains(translate(@label, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'proof submitted successfully')]"
-  doneButton:
-    android: "//*[@text='Done' or @content-desc='Done']"
-    ios: "//*[@name='Done' or @label='Done']"
+SnVDataPrivacyScreen:
+  backButton:
+    android: "//*[@resource-id='vg_back_button_icon_arrow_left']"
+    ios: "//*[@name='vg_back_button_icon_arrow_left']"
+  IUnderstandButton:
+    android: "//*[@resource-id='btn_ctrl_btniunderstand_001']"
+    ios: "//*[@name='btn_ctrl_btniunderstand_001']"
+
+SnVFormScreen:
+    backButton:
+        android: "//*[@resource-id='vg_back_button_icon_arrow_left']"
+        ios: "//*[@name='vg_back_button_icon_arrow_left']"
+    heading:
+        android: "//*[@resource-id='ctrl_btnsubmitproof_001']"
+        ios: "//*[@name='ctrl_btnsubmitproof_001']"
+        expected: "Submit form"
+    Description:
+        android: "//*[@resource-id='body_submitproofparagraph_001']"
+        ios: "//*[@name='body_submitproofparagraph_001']"
+        expected: "Confirm that you’ve completed a screening or vaccination by uploading your submission form as proof. "
+    Section1Heading:
+        android: "//*[@resource-id='txtscreeningorvaccination_001']"
+        ios: "//*[@name='txtscreeningorvaccination_001']"
+        expected: "Screenings and vaccinations"
+    SelectDropdown:
+        android: "//*[@resource-id='//*[contains(@resource-id,\"snv_drop_down_hint_text_\")]']"
+        ios: "//*[@name='//*[contains(@resource-id,\"snv_drop_down_hint_text_\")]']"
+    DropdownOptions:
+        android: "//*[contains(@resource-id,'drop_down_item_') and normalize-space(@content-desc)={answer}]"
+        ios: "//*[contains(@resource-id,'drop_down_item_') and normalize-space(@label)={answer}]"
+    DateField:
+        android: "//*[@resource-id='txtdateofactivity_001_0']"
+        ios: "//*[@name='txtdateofactivity_001_0']"
+    AndroidOKButton:
+        android: "//*[@content-desc='OK' and @class='android.widget.Button']"
+    AndroidDateEditFiled:
+        android: "//*[@class='android.widget.Button' and @content-desc='Switch to input']"
+    AndroidDateInputField:
+        android: "//*[@class='android.widget.EditText']"
+    AddAnotherFormButton:
+        android: "//*[@resource-id='btn_snv_ctrl_btnsubmitanotheractivity_001']"
+        ios: "//*[@name='btn_snv_ctrl_btnsubmitanotheractivity_001']"
+    proofText:
+        android: "//*[@resource-id='txtproof_001']"
+        ios: "//*[@name='txtproof_001']"
+    UploadButton:
+        android: "//*[@resource-id='btn_ctrl_btnupload_001']"
+        ios: "//*[@name='btn_ctrl_btnupload_001']"
+    selectImage:
+        android: "//*[@content-desc='Select image']"
+        ios: "//*[@label='Select image']"
+    takePhoto:
+      android: "//*[@content-desc='Take a photo']"
+      ios: "//*[@label='Take a photo']"
+    selectFromGallery:
+      android: "//*[@content-desc='Select from gallery']"
+      ios: "//*[@label='Select from gallery']"
+    SelectPDF:
+      android: "//*[@content-desc='Select PDF']"
+      ios: "//*[@label='Select PDF']"
+    selectPhoto:
+        android: "//*[contains(@content-desc,'Photo taken on')]"
+        ios: "//*[contains(@label,'Photo taken on')]"
+    AndroidDoneButton:
+        android: "//*[@text='Done']"
+    SubmitButton:
+        android: "//*[@resource-id='btn_ctrl_btnsubmit_001']"
+        ios: "//*[@name='btn_ctrl_btnsubmit_001']"
+    DeleteActivityButton:
+        android: "//*[@resource-id='snv_txtdelete_001_1']"
+        ios: "//*[@name='snv_txtdelete_001_1']"
+
+SnVSubmissionSuccessScreen:
+    heading:
+        android: "//*[@resource-id='txtFitnesseventsubmitted_001']"
+        ios: "//*[@name='txtFitnesseventsubmitted_001']"
+        expected: "Proof submitted successfully"
+    doneButton:
+        android: "//*[@resource-id='btn_txtbuttondone_001']"
+        ios: "//*[@name='btn_txtbuttondone_001']"
+    submitAnotherButton:
+        android: "//*[@resource-id='btn_ctrl_btnsubmitanotheractivity_001']"
+        ios: "//*[@name='btn_ctrl_btnsubmitanotheractivity_001']"
