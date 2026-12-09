@@ -409,8 +409,9 @@ VG_ENVIRONMENT
 
 Tenant `34` has Dutch expected text and tenant `9998` has English expected
 text in the checked-in catalogs. For tenant `34`, `buildCapabilities` sets
-`language: nl` and `locale: nl` in both `LT:Options` and Appium capabilities
-for Android and iOS. Other tenants receive no explicit language/locale
+language and locale in both `LT:Options` and Appium capabilities: Android uses
+`nl` for both, and iOS uses `nl-NL` for language and `nl_NL` for locale.
+Other tenants receive no explicit language/locale
 override from that branch. Catalog selection does not itself translate the app
 or guarantee its actual device language; confirm the behavior on the target app.
 

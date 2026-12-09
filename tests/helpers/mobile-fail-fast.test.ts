@@ -5,6 +5,8 @@ import {LoginScreen} from '../../src/pages/LoginScreen.js';
 import {expectedText, mobileElements} from '../../src/pages/mobileElements.js';
 import {MobileSession, RequiredMobileElementError} from '../../src/utils/Mobile Utils_Scrolll_Xpath_Timeout.js';
 import {BaseScreen} from '../../src/pages/BaseScreen.js';
+import {MHAQuestionsScreen} from '../../src/pages/MHAQuestionsScreen.js';
+import {TestStats} from '@wdio/reporter';
 import Mocha from 'mocha';
 
 test('visibility timeout gets exactly one fresh lookup attempt', async t => {
@@ -119,6 +121,38 @@ for (const platform of ['Android', 'iOS'] as const) {
     }, /Mobile element text did not match/);
     assert.equal(reads, 1);
     assert.equal(subsequentStep, false);
+  });
+}
+
+for (const platform of ['Android', 'iOS'] as const) {
+  test(`${platform} text mismatch reports separate expected and actual values`, async () => {
+    const expected = 'Have you ever been diagnosed with a mental health condition (MHC)?';
+    const actual = 'Ben je ooit gediagnosticeerd met een mentale gezondheidsstoornis (MHC)?';
+    let reads = 0;
+    _setGlobal('$', async () => ({
+      isDisplayed: async () => true,
+      getAttribute: async (attribute: string) => {
+        assert.equal(attribute, platform === 'iOS' ? 'label' : 'content-desc');
+        reads++;
+        return ` ${actual} `;
+      }
+    }));
+    await assert.rejects(new MHAQuestionsScreen(new MobileSession(platform)).assertSectionName(expected), error => {
+      assert.ok(error instanceof assert.AssertionError);
+      assert.equal(error.expected, expected);
+      assert.equal(error.actual, actual);
+      const message = `Mobile element text did not match\nExpected: ${JSON.stringify(expected)}\nActual: ${JSON.stringify(actual)}`;
+      assert.equal(error.message, message);
+
+      const stats = new TestStats({
+        type: 'test:fail', title: 'comparison', parent: 'suite', fullTitle: 'suite comparison',
+        pending: false, cid: '0-0', specs: [], uid: 'comparison'
+      });
+      stats.fail([error]);
+      assert.equal(stats.error?.message, message);
+      return true;
+    });
+    assert.equal(reads, 1);
   });
 }
 

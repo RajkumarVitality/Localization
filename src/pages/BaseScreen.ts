@@ -99,7 +99,15 @@ export abstract class BaseScreen {
     return this.session.retryOnce('Text equality assertion', async () => {
       const attribute = this.session.isIOS ? 'label' : 'content-desc';
       const actual = (await element.getAttribute(attribute) ?? '').trim();
-      assert.equal(actual, expected, 'Mobile element text did not match');
+      if (actual !== expected) {
+        // WebdriverIO recognizes "Expected: " as a preformatted comparison and skips its inline diff.
+        throw new assert.AssertionError({
+          actual,
+          expected,
+          operator: 'textEquals',
+          message: `Mobile element text did not match\nExpected: ${JSON.stringify(expected)}\nActual: ${JSON.stringify(actual)}`
+        });
+      }
       return actual;
     });
   }

@@ -192,9 +192,13 @@ export function buildCapabilities(
 
   const profile = userCreationProfilePrefix(userCreationSetting('VG_ENVIRONMENT') ?? 'mdev');
   const tenantNumber = userCreationSetting(`${profile}TENANT_NUMBER`);
-  if (tenantNumber === '34') {
-    ltOptions.language = 'nl';
-    ltOptions.locale = 'nl';
+  const localization = tenantNumber === '34'
+    ? platform === 'iOS'
+      ? { language: 'nl-NL', locale: 'nl_NL' }
+      : { language: 'nl', locale: 'nl' }
+    : undefined;
+  if (localization) {
+    Object.assign(ltOptions, localization);
   }
 
   return Object.assign({
@@ -205,7 +209,7 @@ export function buildCapabilities(
     'appium:app': app,
     'appium:fullReset': true,
     'appium:noReset': false,
-    ...(tenantNumber === '34' ? { 'appium:locale': 'nl', 'appium:language': 'nl' } : {}),
+    ...(localization ? { 'appium:locale': localization.locale, 'appium:language': localization.language } : {}),
     //...(platform === 'iOS' ? { 'appium:autoAcceptAlerts': true, 'appium:resignApp': true } : {}),
     ...(platform === 'iOS' ? { 'appium:autoAcceptAlerts': true} : {}),
     ...(platform === 'Android' ? { 'appium:enableScreenshotUnblock': true} : {}),

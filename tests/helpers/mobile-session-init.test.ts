@@ -20,8 +20,12 @@ test('tenant 34 adds Dutch locale capabilities and other tenants do not', () => 
     for (const platform of ['Android', 'iOS'] as const) {
       process.env.VG_MDEV_TENANT_NUMBER = '34';
       const tenant34 = buildCapabilities(platform, 'loginAndLogout', 'loginAndLogout');
-      assert.equal(tenant34['LT:Options']?.language, 'nl');
-      assert.equal(tenant34['LT:Options']?.locale, 'nl');
+      const expectedLanguage = platform === 'iOS' ? 'nl-NL' : 'nl';
+      const expectedLocale = platform === 'iOS' ? 'nl_NL' : 'nl';
+      assert.equal(tenant34['LT:Options']?.language, expectedLanguage);
+      assert.equal(tenant34['LT:Options']?.locale, expectedLocale);
+      assert.equal(tenant34['appium:language'], expectedLanguage);
+      assert.equal(tenant34['appium:locale'], expectedLocale);
 
       process.env.VG_MDEV_TENANT_NUMBER = '9998';
       const tenant9998 = buildCapabilities(platform, 'loginAndLogout', 'loginAndLogout');

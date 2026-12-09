@@ -6,19 +6,19 @@
         "Name": "Mental health history",
         "Questions": [
           {
-            "Name": "Have you ever been diagnosed with a mental health condition (MHC), for example: depression, anxiety, panic disorders, bipolar disorder or Obsessive Compulsive Disorder (OCD)?",
+            "Name": "Ben je ooit gediagnosticeerd met een mentale gezondheidsstoornis, zoals depressie, angst, paniekstoornissen, bipolaire stoornis of een obsessief-compulsieve stoornis (OCS)?",
             "Type": "SelectField",
-            "Values": ["Yes"]
+            "Values": ["Ja"]
           },
           {
-            "Name": "Are you currently suffering from a mental health condition?",
+            "Name": "Heb je op dit moment last van een mentale gezondheidsstoornis?",
             "Type": "SelectField",
-            "Values": ["Yes"]
+            "Values": ["Ja"]
           },
           {
-            "Name": "Are you currently consulting with a medical practitioner (e.g. a counsellor, psychologist or psychiatrist) or are you taking prescribed medicine from a doctor for your mental health condition?",
+            "Name": "Krijg je op dit moment begeleiding van een zorgverlener of gebruik je voorgeschreven medicatie voor je mentale gezondheidsstoornis?",
             "Type": "SelectField",
-            "Values": ["Yes"]
+            "Values": ["Ja"]
           }
         ]
       },
@@ -26,49 +26,49 @@
         "Name": "Depression screening",
         "Questions": [
           {
-            "Name": "Little interest or pleasure in doing things",
+            "Name": "Weinig interesse of plezier in dingen doen",
             "Type": "SelectField",
-            "Values": ["Several days"]
+            "Values": ["Enkele dagen"]
           },
           {
-            "Name": "Feeling down, depressed, or hopeless",
+            "Name": "Een somber, depressief of hopeloos gevoel",
             "Type": "SelectField",
-            "Values": ["Several days"]
+            "Values": ["Enkele dagen"]
           },
           {
-            "Name": "Trouble falling or staying asleep, or sleeping too much",
+            "Name": "Moeilijk in slaap vallen of doorslapen, of juist te veel slapen",
             "Type": "SelectField",
-            "Values": ["Several days"]
+            "Values": ["Enkele dagen"]
           },
           {
-            "Name": "Feeling tired or having little energy",
+            "Name": "Moe zijn of weinig energie hebben",
             "Type": "SelectField",
-            "Values": ["More than half the days"]
+            "Values": ["Meer dan de helft van de dagen"]
           },
           {
-            "Name": "Poor appetite or overeating",
+            "Name": "Slechte eetlust hebben of juist te veel eten",
             "Type": "SelectField",
-            "Values": ["More than half the days"]
+            "Values": ["Meer dan de helft van de dagen"]
           },
           {
-            "Name": "Feeling bad about yourself - or that you are a failure or have let yourself or your family down",
+            "Name": "Slecht gevoel over jezelf hebben — of denken dat je gefaald hebt of jezelf of anderen teleurgesteld hebt",
             "Type": "SelectField",
-            "Values": ["More than half the days"]
+            "Values": ["Meer dan de helft van de dagen"]
           },
           {
-            "Name": "Trouble concentrating on things, such as reading the newspaper or watching television",
+            "Name": "Moeite met concentreren op dingen, zoals het lezen van de krant of televisie kijken",
             "Type": "SelectField",
-            "Values": ["Nearly every day"]
+            "Values": ["Bijna elke dag"]
           },
           {
-            "Name": "Moving or speaking so slowly that other people could have noticed. Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual",
+            "Name": "Zo langzaam bewegen of praten dat anderen het opgemerkt kunnen hebben. Of juist het tegenovergestelde — zo rusteloos of ongedurig zijn dat je veel meer beweegt dan normaal",
             "Type": "SelectField",
-            "Values": ["Nearly every day"]
+            "Values": ["Bijna elke dag"]
           },
           {
-            "Name": "Thoughts that you would be better off dead, or of hurting yourself",
+            "Name": "Gedachten dat je beter dood kunt zijn, of over jezelf pijn doen",
             "Type": "SelectField",
-            "Values": ["Nearly every day"]
+            "Values": ["Bijna elke dag"]
           }
         ]
       },
@@ -76,39 +76,39 @@
         "Name": "Anxiety screening",
         "Questions": [
           {
-            "Name": "Feeling nervous, anxious, or on edge",
+            "Name": "Zenuwachtig, angstig of gespannen voelen",
             "Type": "SelectField",
-            "Values": ["Nearly every day"]
+            "Values": ["Bijna elke dag"]
           },
           {
-            "Name": "Not being able to stop or control anything",
+            "Name": "Niet in staat zijn om te stoppen of controle te hebben",
             "Type": "SelectField",
-            "Values": ["Nearly every day"]
+            "Values": ["Bijna elke dag"]
           },
           {
-            "Name": "Worrying too much about different things",
+            "Name": "Te veel piekeren over verschillende dingen",
             "Type": "SelectField",
-            "Values": ["Nearly every day"]
+            "Values": ["Bijna elke dag"]
           },
           {
-            "Name": "Trouble relaxing",
+            "Name": "Moeite hebben om te ontspannen",
             "Type": "SelectField",
-            "Values": ["Nearly every day"]
+            "Values": ["Bijna elke dag"]
           },
           {
-            "Name": "Being so restless that it is hard to sit still",
+            "Name": "Zo rusteloos zijn dat het moeilijk is om stil te zitten",
             "Type": "SelectField",
-            "Values": ["Nearly every day"]
+            "Values": ["Bijna elke dag"]
           },
           {
-            "Name": "Becoming easily annoyed or irritable",
+            "Name": "Snel geïrriteerd of prikkelbaar zijn",
             "Type": "SelectField",
-            "Values": ["Nearly every day"]
+            "Values": ["Bijna elke dag"]
           },
           {
-            "Name": "Feeling afraid, as if something awful might happen",
+            "Name": "Angstig zijn, alsof er iets vreselijks kan gebeuren",
             "Type": "SelectField",
-            "Values": ["Nearly every day"]
+            "Values": ["Bijna elke dag"]
           }
         ]
       }
