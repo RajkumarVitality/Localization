@@ -31,6 +31,7 @@ import { performance } from 'node:perf_hooks';
 import { instrumentScreen } from './src/utils/screenTimings.js';
 import { ActivityScreen } from './src/pages/ActivityScreen.js';
 import { HealthScreen } from './src/pages/HealthScreen.js';
+import { HelpCentreScreen } from './src/pages/HelpCentreScreen.js';
 import { HealthyLivingScreen } from './src/pages/HealthyLivingScreen.js';
 import { HomeScreen } from './src/pages/HomeScreen.js';
 import { LoginScreen } from './src/pages/LoginScreen.js';
@@ -59,7 +60,7 @@ let sessionDuration: number;
 let deviceExecutionStart: number;
 
 for (const screen of [
-  ActivityScreen, HealthScreen, HealthyLivingScreen, HomeScreen, LoginScreen,
+  ActivityScreen, HealthScreen, HelpCentreScreen, HealthyLivingScreen, HomeScreen, LoginScreen,
   MHALandingScreen, MHAQuestionsScreen, MHASectionScreen, MHASuccessfulCompleteScreen,
   ProfileScreen, ScreeningVaccinationScreen, SettingsScreen, WelcomeScreen,
   ForgotPasswordScreen, YouHaveMailScreen

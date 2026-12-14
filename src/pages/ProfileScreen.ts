@@ -8,6 +8,11 @@ export class ProfileScreen extends BaseScreen {
     super(session);
   }
 
+  async assertHeaderVisible(): Promise<void> {
+    const header = await this.element(mobileElements.ProfileScreen.header.android, mobileElements.ProfileScreen.header.ios);
+    await this.assertCondition(() => header.isDisplayed(), 'Profile header was not displayed');
+  }
+
   async openSettings(): Promise<SettingsScreen> {
     await this.click(mobileElements.ProfileScreen.settings.android, mobileElements.ProfileScreen.settings.ios);
     return new SettingsScreen(this.session);

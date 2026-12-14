@@ -107,6 +107,8 @@ HomeScreen:
     ios: "//*[@name='txthealthcheck_002']"
 
 ProfileScreen:
+  header:
+    android: "//*[@resource-id='VGProfileHeaderCard']"
   settings:
     android: "//*[@resource-id='settings_gear_icon_button']"
     ios: "//*[@name='settings_gear_icon_button']"
@@ -125,6 +127,18 @@ SettingsScreen:
   confirmLogout:
     android: "//*[@resource-id='dialog_btn1_yeslogout_001']"
     ios: "//*[@name='dialog_btn1_yeslogout_001']"
+  helpCentre:
+    android: "//*[@resource-id='general_section_option_3']"
+    ios: "//*[@name='general_section_option_3']"
+
+HelpCentreScreen:
+  exclusiveBenefits:
+    android: "//android.view.View[contains(@resource-id, 'vg_category_card_title_') and contains(@content-desc, 'Exclusive benefits')]"
+  discountedHotels:
+    android: "//android.view.View[contains(@resource-id, 'vg_list_item_question') and contains(@content-desc, 'Discounted hotel bookings')]"
+  membershipYearQuestion:
+    android: "//android.view.View[contains(@resource-id, 'vg_expansion_tile_question') and contains(@content-desc, '<p>Do I have to book accommodation for my current membership year?&nbsp;</p>')]"
+    expected: "<p>Do I have to book accommodation for my current membership year?&nbsp;</p>"
 
 ActivityScreen:
   heading:

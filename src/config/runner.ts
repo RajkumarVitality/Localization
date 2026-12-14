@@ -2,6 +2,11 @@ import type { MobilePlatform } from './mobileSessionInit.js';
 
 export const scenarios = {
   'reset-password': { file: 'regression/reset-password.spec.ts', name: 'Reset Password and Login', provisionMember: true },
+  'help-centre-exclusive-benefits': {
+    file: 'regression/help-centre-exclusive-benefits.spec.ts',
+    name: 'Help Centre Exclusive Benefits FAQ',
+    provisionMember: true
+  },
   loginAndLogout:
       { file: 'smoke/login-logout.spec.ts',
         name: 'Validate the Login and Logout Functionality',

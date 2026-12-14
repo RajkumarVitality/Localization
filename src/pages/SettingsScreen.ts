@@ -1,5 +1,6 @@
 import { MobileSession } from '../utils/Mobile Utils_Scrolll_Xpath_Timeout.js';
 import { BaseScreen } from './BaseScreen.js';
+import { HelpCentreScreen } from './HelpCentreScreen.js';
 import { expectedText, mobileElements } from './mobileElements.js';
 
 export class SettingsScreen extends BaseScreen {
@@ -25,5 +26,10 @@ export class SettingsScreen extends BaseScreen {
 
   confirmLogout(): Promise<void> {
     return this.click(mobileElements.SettingsScreen.confirmLogout.android, mobileElements.SettingsScreen.confirmLogout.ios);
+  }
+
+  async openHelpCentre(): Promise<HelpCentreScreen> {
+    await this.scrollAndClick(mobileElements.SettingsScreen.helpCentre.android, mobileElements.SettingsScreen.helpCentre.ios, 10);
+    return new HelpCentreScreen(this.session);
   }
 }

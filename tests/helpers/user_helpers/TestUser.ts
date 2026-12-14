@@ -10,7 +10,7 @@ import {
   processEvents,
   registerUser
 } from '../../../src/config/API-to-Create-New-User.js';
-import { requiredSetting } from '../../../src/config/mobileSessionInit.js';
+import { requiredSetting, selectedPlatform } from '../../../src/config/mobileSessionInit.js';
 import { configuredTenantNumber, mobileEnvironments, requiredUserCreationSetting, userCreationProfilePrefix, userCreationSetting } from '../../../src/config/userCreation.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -94,6 +94,11 @@ export async function initializeTestAccountsForSpecs(specs: string[]): Promise<v
     throw new Error(`No provisioning policy is registered for spec "${path.basename(specPath)}".`);
   }
   if (!definition.provisionMember) return;
+  if (definition.file === scenarios['help-centre-exclusive-benefits'].file) {
+    if (configuredTenantNumber() !== '9998' || selectedPlatform() !== 'Android') {
+      throw new Error('Help Centre Exclusive Benefits FAQ requires tenant 9998 and Android locators.');
+    }
+  }
   if (definition.file === scenarios['reset-password'].file) {
     if (configuredTenantNumber() !== '9998') throw new Error('Reset password requires tenant 9998 locators.');
     requiredUserCreationSetting('MAILINATOR_API_TOKEN');

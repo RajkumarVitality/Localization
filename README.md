@@ -154,6 +154,12 @@ Required settings:
   It must differ from `APP_PASSWORD`. The test provisions and locks a fresh
   account; `LOCKOUT_USERNAME` is not required.
 
+The Exclusive benefits FAQ scenario uses tenant 9998's English content and
+Android locators. Run it separately with
+`PLATFORM=Android LT_SCENARIO=help-centre-exclusive-benefits npm test` and the
+tenant 9998 user-creation profile. It validates the supplied hotel-bookings
+question, not its answer; it is excluded from cross-tenant regression suites.
+
 In `lambdatest.properties`, `LT_USERNAME`, `LT_ACCESS_KEY` (including legacy
 aliases `UserName` and `AccessKey`) and `APP_PASSWORD` may use
 `base64:<encoded-value>`; the runner decodes these values when loading the
